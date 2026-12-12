@@ -2,13 +2,23 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "npm",
-			"script": "build",
+			"type": "shell",
+			"command": "mvn test",
 			"problemMatcher": [],
-			"label": "npm: build",
-			"cwd": "${workspaceFolder}/backend",
+			"label": "maven: test",
+			"cwd": "${workspaceFolder}",
 			"presentation": {
 				"reveal": "silent"
+			}
+		},
+		{
+			"type": "shell",
+			"command": "mvn spring-boot:run",
+			"problemMatcher": [],
+			"label": "maven: run",
+			"cwd": "${workspaceFolder}",
+			"presentation": {
+				"reveal": "always"
 			}
 		}
 	]

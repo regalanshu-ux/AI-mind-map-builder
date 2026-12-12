@@ -1,0 +1,34 @@
+server:
+  port: ${PORT:5000}
+
+spring:
+  application:
+    name: mindmap-ai
+  config:
+    import: optional:file:.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:${MONGO_URI:mongodb://localhost:27017/mindmapai}}
+      database: ${MONGODB_DATABASE:mindmapai}
+
+amazon:
+  ergo:
+    # Supported values: auto, openrouter, bedrock, ollama
+    provider: ${AMAZON_ERGO_PROVIDER:auto}
+    region: ${AWS_REGION:us-east-1}
+    model-id: ${AMAZON_ERGO_MODEL_ID:global.amazon.ergo-1.0}
+    max-tokens: ${AMAZON_ERGO_MAX_TOKENS:8192}
+    temperature: ${AMAZON_ERGO_TEMPERATURE:0.7}
+    timeout-seconds: ${AMAZON_ERGO_TIMEOUT_SECONDS:120}
+    access-key-id: ${AWS_ACCESS_KEY_ID:}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY:}
+    session-token: ${AWS_SESSION_TOKEN:}
+    openrouter:
+      api-key: ${OPENROUTER_API_KEY:}
+      base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+      model-id: ${OPENROUTER_MODEL_ID:amazon/ergo-1.0}
+      site-url: ${OPENROUTER_SITE_URL:http://localhost:5000}
+      app-name: ${OPENROUTER_APP_NAME:MindMap AI}
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      model: ${OLLAMA_MODEL:}
